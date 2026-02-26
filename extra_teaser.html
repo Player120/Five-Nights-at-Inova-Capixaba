@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Game</title>
+        <style>
+            body {
+                background-image: url('resources/images/classroom_teaser1.jpg');
+                background-size: cover;
+            }
+        </style>
+    </head>
+    
+    <body id="classroom_cutscene">
+        <audio autoplay loop>
+            <source src="resources/sounds/Deep Ambience (FNAF 4) (128 kbps).mp3">
+        </audio>
+    </body>
+    <script>
+        const jumpscare = new Audio('resources/sounds/Fnaf_4_Jumpscare.mp3')
+        setTimeout(() => {
+            classroom_cutscene.style.backgroundImage = "url('resources/images/classroom_teaser2.jpg')"
+        }, 7000);
+
+        setTimeout(() => {
+            classroom_cutscene.style.backgroundImage = "url('resources/images/classroom_teaser3.jpg')"
+        }, 14000);
+
+        setTimeout(() => {
+            classroom_cutscene.style.backgroundImage = "url('resources/images/classroom_teaser4.jpg')"
+            jumpscare.play()
+            setTimeout(() => {
+                window.location.href = 'lreboot_restore_rx.html'
+            }, 2900);
+        }, 21000);
+    </script>
+</html>

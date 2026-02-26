@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Game</title>
+        <link rel="stylesheet" href="resources/css/style.css">
+        <script>
+            const playAmbience = document.getElementById('ambience')
+            playAmbience.play()
+        </script>
+    </head>
+    <!-- Well done rafa! 12-10-2024 01:32 am -->
+    <body class="estatica_intro">
+        <audio id="ambience" autoplay loop>
+            <source src="resources/sounds/Venta Black - Five Nights at Freddy's_ Sister Location OST (128 kbps).mp3">
+        </audio>
+        <audio id="door_closing">
+            <source src="resources/sounds/Door_Closing_Sound.mp3">
+        </audio>
+        <audio id="fnaf_4_jumpscare">
+            <source src="resources/sounds/Fnaf_4_Jumpscare.mp3">
+        </audio>
+        <div id="office">
+                <!-- Poster -->
+                <img ondblclick="lockScreen()" src="resources/images/travei a tela.png" id="travei_a_tela_poster" draggable="false" width="18%">
+                <!-- Enemy -->                
+                <img src="resources/images/gustavao.png" draggable="false" class="gustavao_esquerda">
+                <img src="resources/images/gustavao.png" draggable="false" class="gustavao_direita">
+                <img src="resources/images/gustavao.png" draggable="false" width="120%" class="gustavao_jumpscare">
+                <img src="resources/images/torrando_o_pc_crawling.png" width="14%" draggable="false" draggable="false" class="torrando_o_pc_crawling">
+                <img src="resources/images/torrando_o_pc_jumpscare.png" draggable="false" width="120%" class="torrando_o_pc_jumpscare">
+                <img src="resources/images/kelly_jumpscare_red_eyes.png" draggable="false" width="80%" class="kelly_jumpscare">
+                <!-- Buttons -->
+                <img src="resources/images/botao_esquerdo_aberto.png" draggable="false" id="botao_esquerdo" onclick="leftDoor()">
+                <img src="resources/images/botao_direito_aberto.png" draggable="false" id="botao_direito" onclick="rightDoor()">
+                <img src="resources/images/botao_ventilacao_aberta.png" draggable="false" id="botao_ventilacao" onclick="ventDoor()">
+                <div id="botao_abrir_cameras" onclick="openCamera()"><h6 style="user-select: none;">click</h6></div>                
+                <!-- Doors -->
+                <img src="resources/images/porta_esquerda_fechada.png" draggable="false" class="porta_esquerda_fechada">
+                <img src="resources/images/porta_direita_fechada.png" draggable="false" class="porta_direita_fechada">
+                <img src="resources/images/porta_ventilacao_fechada.png" draggable="false" class="porta_ventilacao_fechada">
+                <!-- Door Danger Warnings -->
+                <div class="left_door_warning"></div>
+                <div class="right_door_warning"></div>
+                <div class="vent_door_warning"></div>                
+                <!-- Camera Tablet -->
+                <div id="camera_tablet"> 
+                    <div id="corel_draw_screen" class="inside_camera">
+                        <img src="resources/images/tela_de_login_corel_draw.jpg" width="36%" height="100%" draggable="false" id="desenho_na_tela" class="inside_camera">
+                        <img src="resources/images/corel_draw_logo.png" width="25%" draggable="false" id="corel_draw_logo">
+                    </div>
+                    <div id="corel_draw_drawing_container" class="inside_camera">
+                        <img src="resources/images/pandinha.jpg" width="32%" draggable="false" id="pandinha_no_pc" onclick="changeCorelDrawScreenImage(this.id)">
+                        <img src="resources/images/sorvetinho.avif" width="32%" draggable="false" id="sorvetinho_no_pc" onclick="changeCorelDrawScreenImage(this.id)">
+                        <img src="resources/images/minion.jpg" width="32%" draggable="false" id="minion_no_pc" onclick="changeCorelDrawScreenImage(this.id)">
+                    </div>
+                    <img src="resources/images/pensamento.png" width="12%" draggable="false" id="balao_pensamento" class="inside_camera">
+                    <img src="resources/images/chat_gpt_logo.jpg" width="5%" height="10%" draggable="false" id="desenho_pensado" class="inside_camera">
+                    <div id="camera_locked_screen">
+                        <h1 draggable="false">Eyes to the front of the classroom please...</h1>
+                    </div>
+                </div>
+        </div>
+        <div id="status_info">
+            <h1>Power left: <span id="power_left">100%</span> | Usage: <span id="usage_textinfo">0</span> | Hour: <span id="hour">12</span> am</h1>
+            <a href="intro.html">
+                <button id="exit_button">Exit</button>
+            </a>
+        </div>
+        <script src="resources/js/script.js"></script>
+    </body>
+</html>

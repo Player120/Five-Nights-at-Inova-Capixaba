@@ -1,0 +1,33 @@
+Hi! Welcome to update 1.1 for five nights at inova capixaba!
+This is the first update of the game, and it comes with a considerable (maybe "considerable" is quite exagerated...)
+amount of new stuff.
+
+Before you play the game, make sure to look through your browser's permissions and find the permission to play audio (may
+vary between browsers) and add the games pages in the list websites to play audio. The game path may vary depending on where
+you saved the game, so here's an example if you downloaded the folder in the default downloads folder (recommended):
+file:///C:/Users/(your username)/Downloads/game%203/(page name).html
+
+Add the following links to the audio permission list, and if necessary, change the path according to your needs:
+file:///C:/Users/(your username)/Downloads/game%203/intro.html
+file:///C:/Users/(your username)/Downloads/game%203/index.html
+file:///C:/Users/(your username)/Downloads/game%203/win.html
+file:///C:/Users/(your username)/Downloads/game%203/patch_notes.html
+file:///C:/Users/(your username)/Downloads/game%203/secret_jumpscare.html
+file:///C:/Users/(your username)/Downloads/game%203/extra_teaser.html
+
+This is necessary in order for sound to play, since unfortunaley no matter how hard I tried, I couldn't get audio to play
+in any other way. :(
+
+After you've added the pages (or not it's not required anyway...), start the game by oppening the "intro.html" file. Please
+avoid oppening the other html files to avoid spoiling your experience. I also recommend reading the patch notes in order
+to know what's new, but it's fine if you don't want to, an element of surprise can be good after all.
+
+You may also find issues with images being out of place. That is due to resolution differences between mine and your display.
+Try zooming in or out in order to mitigate the problem, as you might not be able to fix the issue 100%, but you can negate
+it a little. I really don't know how to deal with display diferences, and the only method I know is quite troublesome,
+tiring and annoying to implement and still doesn't fix things 100%. :(
+
+I also strongly recommend playing on fullscreen, as I've aligned the elements based on that display. If fullscreen screws
+up the images, feel free to play without it. To enter and exit fullscreen, press the F11 key.
+
+Have fun!! :) - Rafa 14/10/2024 17:00 P.M.

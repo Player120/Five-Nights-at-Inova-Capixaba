@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <script>
+            let n0 = 0
+            let n1 = 0
+            let n2 = 0
+            let n3 = 0
+            let n4 = 0
+            for (a = 0; a<100; a++) {
+                let i = Math.round(Math.random() * (12000 - 8200)) + 8200
+                /* Math.floor(Math.random() * (max - min + 1)) + min */
+                console.log(i)
+                switch(i) {
+                    case 0:
+                        n0++
+                        break
+                    case 1:
+                        n1++
+                        break
+                    case 2:
+                        n2++
+                        break
+                    case 3:
+                        n3++
+                        break
+                    case 4:
+                        n4++
+                        break
+                }
+            }
+            console.log(`Número 0: ${n0} | Número 1: ${n1} | Número 2: ${n2} | Número 3: ${n3}| Número 4: ${n4}`)
+        </script>
+    </head>
+    <body>
+        
+    </body>
+</html>

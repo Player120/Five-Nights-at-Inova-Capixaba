@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Game</title>
+        <link rel="stylesheet" href="resources/css/style.css">
+        <script src="resources/js/arrow_visibility.js"></script>
+        
+        <style>
+            #hard_mode_button {
+                position: absolute;
+                width: 8%;
+                height: 4%;
+                right: 20%;
+                top: 18.8%;
+                background-color: red;
+                border: 3px solid black;
+            }
+
+            #hard_mode_button:hover {
+                cursor: pointer;
+            }
+
+            #hard_mode_text {
+                display: inline;
+                position: absolute;
+                top: 18%;
+                right: 5%;
+            }
+
+            #extra_teaser_link {
+                position: absolute;
+                right: 5%;
+                top: 31%;
+                visibility: hidden;
+            }
+
+            #extra_teaser_link:hover {
+                text-decoration: underline;
+            }
+
+            #star_hard_mode {
+                position: absolute;
+                top: 14%;
+                right: 28%;
+                visibility: hidden;
+            }
+
+            h1 {
+                color: rgb(202, 202, 202);
+            }
+        </style>
+    </head>
+
+    <body class="estatica_intro">
+        <audio autoplay loop>
+            <source src="resources/sounds/Urban Darkness (Stereo) (128 kbps).mp3">
+        </audio>
+       <div id="menu_intro">
+            <h1>Five</h1>
+            <h1>Nights</h1>
+            <h1>at</h1>
+            <h1>Inova Capixaba</h1>
+            <h1 class="seta_de_selecao">></h1>
+            <a href="index.html" draggable="false">
+                <button id="botao_novo_jogo" onmouseover="showArrow()" onmouseleave="hideArrow()">New Game</button>
+            </a>
+            <!-- Well done rafa! 13-10-2024 22:29 | congrats on playtesting hardmode as well! -->
+       </div>
+       <a href="patch_notes.html" style="position: absolute; top: 5%; right: 5%; display: flex;" draggable="false">
+            <img src="resources/images/news_icon.png" draggable="false">
+            <h1>Patch Notes</h1>
+       </a>
+       <button id="hard_mode_button" onclick="toggleHardMode()">Off</button>
+       <h1 id="hard_mode_text">Hard Mode</h1>
+       <a href="extra_teaser.html" draggable="false">
+            <h1 id="extra_teaser_link">Extra?</h1>
+       </a>
+       <h1 style="position: absolute; right: 2%; bottom: 2%;">v1.1 &copy;Rafa 2024</h1>
+       <img src="resources/images/star.png" id="star_hard_mode">
+       <script src="resources/js/hard_mode_toggle.js"></script>
+       <script>
+            const hasBeatHardMode = JSON.parse(localStorage.getItem('hardModeBeaten'))
+            const star = document.getElementById('star_hard_mode')
+            const extraLink = document.getElementById('extra_teaser_link')
+            if (hasBeatHardMode) {
+                star.style.visibility = 'visible'
+                extraLink.style.visibility = 'visible'
+            }
+       </script>
+    </body>
+</html>

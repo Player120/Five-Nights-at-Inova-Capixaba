@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Game</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                font-family: 'Pixelify Sans';
+                font-weight: normal;
+                user-select: none;
+            }
+
+            #reboot_background {
+                width: 100vw;
+                height: 100vh;
+                background: linear-gradient(to right bottom, orange, white, rgb(96, 110, 112));
+                display: flex;
+            }
+
+            #loading_box {
+                margin: 18% auto;
+                padding-left: 2%;
+                padding-right: 2.5%;
+                border: 5px solid black;
+                width: 53%;
+                height: 10%;
+                background: linear-gradient(white, gray);
+            }
+
+            #loading_box h1 {
+                display: inline;
+            }
+
+            #loading_bar {
+                margin: auto;
+                border: 2px solid black;
+                width: 90%;
+                height: 27%;
+            }
+
+            #loading_progress {
+                width: 0;
+                height: 100%;
+                background-color: blue;
+            }
+
+            #loading_percentage {
+                margin-left: 45%;
+            }
+
+            #tip {
+                position: absolute;
+                left: 32%;
+                bottom: 35%;
+                width: 50%;
+            }
+
+            #reboot_logo {
+                position: absolute;
+                left: 30%;
+                bottom: 3%;
+            }
+        </style>
+    </head>
+    <!-- Well done rafa! 13-10-2024 1:46 am -->
+    <body>
+        <div id="reboot_background">
+            <div id="loading_box">
+                <h1>Restoring System...</h1>
+                <h1 id="loading_percentage">0%</h1>
+                <div id="loading_bar">
+                    <div id="loading_progress"></div>             
+                </div>
+            </div>
+            <h2 id="tip">Tip: <span id="tip_message"></span></h2>
+            <img id="reboot_logo" src="resources/images/reboot_restore_rx_logo.png" width="40%" height="20%" draggable="false">
+        </div>
+
+        <script>
+            const loadingProgress = document.getElementById('loading_progress')
+            const loadingPercentage = document.getElementById('loading_percentage')
+            const tipMessage = document.getElementById('tip_message')
+            const selectTip = Math.round(Math.random() * (28 - 1)) + 1
+            let newProgress = 0
+            let progress = 0
+            
+            switch (selectTip) {
+                case 1:
+                    tipMessage.innerText = "Rafa's favorite subject is support to the user"
+                    break
+                case 2:
+                    tipMessage.innerText = "Javascript >>>> Python"
+                    break
+                case 3:
+                    tipMessage.innerText = "Neto is a massive skill issue"
+                    break
+                case 4:
+                    tipMessage.innerText = "Regressed, was better"
+                    break
+                case 5:
+                    tipMessage.innerText = "That panda is a son of a bi***"
+                    break
+                case 6:
+                    tipMessage.innerText = "The cock isn't loud enough to wake up Breno"
+                    break
+                case 7:
+                    tipMessage.innerText = "Whenever i'm sad i remember you exist"
+                    break
+                case 8:
+                    tipMessage.innerText = "Gabriel is nutella he uses an engine to program his games 😂"
+                    break
+                case 9:
+                    tipMessage.innerText = "Don't let people take your stuff away to their home"
+                    break
+                case 10:
+                    tipMessage.innerText = "Couldn't think of a sentence for Otávio"
+                    break
+                case 11:
+                    tipMessage.innerText = "Oh, guys, HTML, guys!"
+                    break
+                case 12:
+                    tipMessage.innerText = "Rafa's favorite number is 12"
+                    break
+                case 13:
+                    tipMessage.innerText = "Do the L"
+                    break
+                case 14:
+                    tipMessage.innerText = "Oh o inova, oh o inova"
+                    break
+                case 15:
+                    tipMessage.innerText = "Have you finished the research? SO WHY ARE THERE PEOPLE WATCHING THE OLYMPICS?!"
+                    break
+                case 16:
+                    tipMessage.innerText = "I have never been stung by a bee :)"
+                    break
+                case 17:
+                    tipMessage.innerText = "Just stop sucking"
+                    break
+                case 18:
+                    tipMessage.innerText = "What's wrong with you?"
+                    break
+                case 19:
+                    tipMessage.innerText = "Suporte ao usuário inova capixaba"
+                    break
+                case 20:
+                    tipMessage.innerText = "Quem eu travei a tela pode descer pra coordenação por favor"
+                    break
+                case 21:
+                    tipMessage.innerText = "Oh pessoal, se vocês apertam o botão do fodasse eu sento e sento com força"
+                    break
+                case 22:
+                    tipMessage.innerText = "Never ask what happened when neto and isac were alone with nivaldo in lab 2"                    
+                    break
+                case 23:
+                    tipMessage.innerText = "Remember Alan"
+                    break
+                case 24:
+                    tipMessage.innerText = "This message is indexed by the number 24, so it's a neto message"
+                    break
+                case 25:
+                    tipMessage.innerText = "Never underestimate what someone from globo rural can do"
+                    break
+                case 26:
+                    tipMessage.innerText = "Never ask the english teacher to put the music video of the anime girls you beat your (censored) to in the music class"
+                    break
+                case 27:
+                    tipMessage.innerText = "'You're not even coding you're just copy and pasting'"
+                    break
+                case 28:
+                    tipMessage.innerText = "You are Dead! (Not a big surprise)"
+                    break
+            }
+
+            const advanceLoading = setInterval(function() {
+                newProgress = Math.round(Math.random() * (20 - 10)) + 10
+                progress += newProgress
+                if (progress <= 100) {
+                    loadingProgress.style.width = `${progress}%`
+                    loadingPercentage.innerText = `${progress}%`
+                } else {
+                    progress = 100
+                    loadingProgress.style.width = `${progress}%`
+                    loadingPercentage.innerText = `${progress}%`
+                    setTimeout(function() {
+                        window.location.href = 'intro.html'
+                    }, 2500)
+                    clearInterval(advanceLoading)
+                }
+            }, 1000)
+        </script>
+    </body>
+</html>

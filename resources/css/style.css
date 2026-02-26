@@ -1,0 +1,485 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    user-select: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    user-select: none;
+}
+
+/*--------------------------- Formatacao da Pagina da Intro -------------------------------------------------------------------*/
+
+.estatica_intro {
+    background-image: url('../images/estatica.gif');
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+}
+
+#menu_intro {
+    color: rgb(202, 202, 202);
+    font-size: 34px;
+    text-shadow: 
+    -1px -1px 0 #000,  
+    1px -1px 0 #000,
+   -1px 1px 0 #000,
+    1px 1px 0 #000;
+    margin: 80px;
+}
+
+.seta_de_selecao {
+    color: rgb(202, 202, 202);
+    font-weight: 900;
+    font-size: 74px;
+    float: left;
+    position: absolute;
+    left: 10px;
+    top: 455px;
+    visibility: hidden;
+}
+
+.seta_de_selecao2 {
+    color: rgb(202, 202, 202);
+    font-weight: 900;
+    font-size: 74px;
+    float: left;
+    position: absolute;
+    left: 10px;
+    top: 455px;
+    visibility: hidden; 
+}
+
+.mostrar_seta {
+    visibility: visible;
+}
+
+#botao_novo_jogo {
+    cursor: pointer;
+    margin-top: 50px;
+    background-color: transparent;
+    border: none;
+    color: rgb(202, 202, 202);
+    font-size: 74px;
+    font-weight: 900;
+    width: 447px;
+}
+
+/* ----------------------------------------------------------------------------------------------------------------- */
+/*------- Formatacao da Pagina de 6 am ------------------------------------------------------------------------------*/
+
+#hour5to6 {
+    position: relative;
+    bottom: 80px;
+    color: white;
+    text-align: center;
+    height: 455px; 
+    font-size: 200px;
+    overflow: hidden;
+}
+
+#hour5to6 h1 {
+    display: inline;
+}
+
+#six {
+    position: relative;
+    right: 370px;
+    bottom: 136px;
+    animation: seis_cima 8100ms linear forwards;
+}
+
+#five {
+    display: inline;
+    position: relative;
+    bottom: 0;
+    right: 0;
+    animation: cinco_cima 8100ms linear forwards;
+}
+
+#teste {
+    display: inline;
+    position: relative;
+    bottom: 10px;
+    right: 100%;
+    animation: teste 2s infinite linear;
+}
+
+@keyframes cinco_cima {
+    12% {
+        bottom: 0;
+    }
+    100% {
+        bottom: 400px;
+    }
+}
+
+@keyframes seis_cima {
+    12% {
+        bottom: 136px;
+    }
+    100% {
+        bottom: 483px;
+    }
+}
+
+@keyframes teste {
+    from {
+        left: 0;
+    }
+    to {
+        left: 82%;
+    }
+}
+
+/*-------------------------------------------------------------------------------------------------------------------*/
+/*----------------- Formatacao do inimigo ------------------------------------------------------------------------------*/
+
+.gustavao_esquerda {
+    position: absolute;
+    top: 32%;
+    left: 7%;
+    visibility: hidden;
+    user-select: none;
+}
+
+.gustavao_direita {
+    position: absolute;
+    top: 35%;
+    right: 3.5%;
+    visibility: hidden;
+    user-select: none;
+}
+
+.torrando_o_pc_crawling {
+    position: absolute;
+    top: 57%;
+    left: 45%;
+    visibility: hidden;
+    user-select: none;
+}
+
+.inimigo_na_porta {
+    visibility: visible;
+}
+
+.gustavao_jumpscare {
+    position: absolute;
+    top: -100px;
+    right: -9%;
+    z-index: 1;
+    visibility: hidden;
+    user-select: none;
+}
+
+.torrando_o_pc_jumpscare {
+    position: absolute;
+    top: -10%;
+    right: -15%;
+    z-index: 1;
+    visibility: hidden;
+    user-select: none;
+}
+
+.kelly_jumpscare {
+    position: absolute;
+    top: -19%;
+    left: 9%;
+    z-index: 1;
+    visibility: hidden;
+}
+
+.mostrar_jumpscare {
+    visibility: visible;
+}
+
+@media (min-width: 1350px) {
+    .gustavao_direita {
+        right: 8%;
+    }
+
+    
+    .torrando_o_pc_crawling {
+        top: 57.5%;
+        left: 43%;
+        width: 13%;
+    }
+}
+
+/*-------------------------------------------------------------------------------------------------------------------*/
+/* Formatacao do Jogo */
+#office {
+    border: 5px solid black;
+    background-image: url('../images/new_office_version2.png');
+    width: 85%;
+    height: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative; 
+}
+
+#camera_tablet {
+    position: absolute;
+    top: 10%;
+    right: -76%;
+    width: 75%;
+    height: 75%;
+    background-color: #000;
+    border: 15px solid rgb(32, 32, 32);
+    outline: 4px solid #000;
+    background-image: url('../images/corel_draw_camera.jfif');
+    background-position: center;
+    background-size: 100% 100%;
+    border-radius: 3px;
+    transition: transform 0.5s ease;
+}
+
+#corel_draw_screen {
+    position: absolute;
+    left: 5%;
+    top: 18.9%;
+    width: 43%;
+    height: 40%;
+    background-color: rgb(224, 217, 217);
+    border: 3px solid black;
+    display: flex;
+}
+
+#camera_locked_screen {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgb(0, 0, 156), rgb(0, 0, 0));
+    display: flex;
+    visibility: hidden;
+}
+
+#camera_locked_screen h1 {
+    color: rgb(224, 217, 217);
+    font-weight: normal;
+    margin: auto;
+    user-select: none;
+}
+
+#corel_draw_logo {
+    position: absolute;
+    left: 3%;
+    top: 5%;
+}
+
+#corel_draw_drawing_container {
+    position: absolute;
+    left: 1%;
+    bottom: 1%;
+    width: 32%;
+    height: 27%;
+    background-color: rgb(224, 217, 217);
+    border: 3px solid black;
+    padding: 1%;
+    display: flex;
+}
+
+#corel_draw_drawing_container img {
+    margin-left: auto;
+    cursor: pointer;
+}
+
+#desenho_na_tela {
+    margin: auto;
+}
+
+#balao_pensamento {
+    transform: scaleX(-1);
+    position: absolute;
+    right: 40%;
+}
+
+#desenho_pensado {
+    position: absolute;
+    left: 51%;
+    top: 5%;
+}
+
+#status_info {
+    position: relative;
+    display: flex;
+    margin-left: 7.5%;
+    width: 85%;
+    color: rgb(202, 202, 202);
+    border: 5px solid black;
+}
+
+#exit_button {
+    background-color: rgb(97, 25, 25);
+    border: 3px solid black ;
+    cursor: pointer;
+    position: absolute;
+    left: 93%;
+    top: 17%;
+    width: 6%;
+    height: 70%;
+}
+
+#travei_a_tela_poster {
+    position: absolute; 
+    top: 1%; 
+    left: 35%; 
+    box-shadow: 0px 0px 50px black; 
+    user-select: none;
+}
+
+#botao_esquerdo {
+    background-color: transparent;
+    border: none;
+    position: absolute;
+    left: 375px;
+    top: 235px;
+    user-select: none;
+}
+
+#botao_direito {
+    background-color: transparent;
+    border: none;
+    position: absolute;
+    left: 692px;
+    top: 235px;
+    user-select: none;
+}
+
+#botao_ventilacao {
+    background-color: transparent;
+    border: none;
+    position: absolute;
+    bottom: 47.3%;
+    margin-left: auto;
+    user-select: none;
+}
+
+#botao_abrir_cameras {
+    width: 6%;
+    height: 23%;
+    background-color: rgba(111, 0, 255, 0.699);
+    border: 5px solid rgba(25, 18, 126, 0.596);
+    position: absolute;
+    right: 0.3%;
+    top: 12%;
+    display: flex;
+    z-index: 1;
+}
+
+#botao_abrir_cameras h6 {
+    color: rgb(148, 148, 255);
+    margin: auto;
+}
+
+#botao_esquerdo:hover {
+    cursor: pointer;
+}
+
+#botao_direito:hover {
+    cursor: pointer;
+}
+
+#botao_ventilacao:hover {
+    cursor: pointer;
+}
+
+#botao_abrir_cameras:hover {
+    cursor: pointer;
+}
+
+.porta_esquerda_fechada {
+    float: left;
+    position: absolute;
+    left: 6%;
+    top: 5%;
+    visibility: hidden;
+    user-select: none;
+}
+
+.porta_direita_fechada {
+    float: right;
+    position: absolute;
+    right: 2.5%;
+    top: 5%;
+    visibility: hidden;
+    user-select: none;
+}
+
+.porta_ventilacao_fechada {
+    float: initial;
+    position: absolute;
+    left: 42.4%;
+    top: 57.3%;
+    visibility: hidden;
+    user-select: none;
+}
+
+.fechar_porta {
+    visibility: visible;
+}
+
+.left_door_warning {
+    background-color: rgb(30, 255, 0);
+    box-shadow: 0 0 50px rgb(30, 255, 0);
+    border: 2px solid black;
+    width: 7%;
+    height: 4%;
+    position: absolute;
+    top: 2%;
+    left: 17%;
+}
+
+.right_door_warning {
+    background-color: rgb(30, 255, 0);
+    box-shadow: 0 0 50px rgb(30, 255, 0);
+    border: 2px solid black;
+    width: 7%;
+    height: 4%;
+    position: absolute;
+    top: 2%;
+    right: 14%;
+}
+
+.vent_door_warning {
+    background-color: rgb(30, 255, 0);
+    box-shadow: 0 0 50px rgb(30, 255, 0);
+    border: 5px solid black;
+    width: 2.55%;
+    height: 5%;
+    border-radius: 100%;
+    margin: 19% auto;
+}
+
+.danger_warning {
+    background-color: red;
+    box-shadow: 0 0 50px red;
+}
+
+@media (min-width: 1350px) {
+    .porta_esquerda_fechada {
+        left: 5.5%;
+    }
+
+    .porta_direita_fechada {
+        right: 7%;
+    }
+
+    .porta_ventilacao_fechada {
+        left: 40.4%;
+    }
+
+    #botao_ventilacao {
+        left: 47.4%;
+    }
+
+    .right_door_warning {
+        right: 19%;
+    }
+}

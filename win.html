@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>My Game</title>
+        <link rel="stylesheet" href="resources/css/style.css">
+        <script src="resources/js/arrow_visibility.js"></script>
+        <script>
+            const delay = 17000
+            function startToreador() {
+                const playToreador = document.getElementById('toreador_march_win')
+                playToreador.play()
+            }
+
+            setTimeout(startToreador, delay)
+        </script>
+    </head>
+
+    <body style="background-color: black;"> 
+        <div id="hour5to6">
+            <h1 id="five">5</h1>
+            <h1>am</h1>
+            <h1 id="six">6</h1>
+        </div>
+        <h1 class="seta_de_selecao" style="
+        color: white; 
+        font-size: 120px; 
+        position: absolute;
+        left: 10%;
+        top: 59%;">
+            >
+        </h1>
+
+        <audio autoplay>
+            <source src="resources/sounds/6 A.M Chime - Five Nights at Freddy's 1 OST (128 kbps).mp3" type="audio/mp3"> 
+        </audio>
+        <audio id="toreador_march_win" loop>
+            <source src="resources/sounds/Toreador song but only the fnaf part (128 kbps).mp3">
+        </audio>
+
+        <h1 onmouseover="showArrow()" onmouseleave="hideArrow()" href="" style="font-weight: 100; font-size: 120px; text-align: center;">
+            <a href="intro.html" id="back_to_menu" style="color: white; cursor: pointer;">Back to Menu</a>
+        </h1>
+        <h3 id="your_innovative" style="color: lime; margin-left: 5%; margin-bottom: 5%; visibility: hidden;">
+            You are very innovative!! Congratulations on beating hard mode!! 
+            Even I dispised this while playstesting!
+            That's some serious dedication for something this dumb.
+        </h3>
+        <h2 style="color: white;" id="teste">Congratulations!</h2>
+        <script>
+            const beatOnHardMode = JSON.parse(localStorage.getItem('hardModeSwitch'))
+            const texto = document.getElementById('hour5to6')
+            const texto2 = document.getElementById('back_to_menu')
+            const texto3 = document.getElementById('your_innovative')
+            if (beatOnHardMode) {
+                localStorage.setItem('hardModeBeaten', JSON.stringify(true))
+                texto.style.color = 'lime'
+                texto2.style.color = 'lime'
+                texto3.style.visibility = 'visible'
+            }
+        </script>
+    </body>
+</html>
